@@ -55,9 +55,10 @@ and mark payments.
 ## Supabase setup
 
 1. Create a free Supabase project and put its URL and publishable key in `src/supabaseClient.js`.
-2. In **SQL Editor**, run `supabase/schema.sql`, then `supabase/drafts.sql` (both safe to re-run).
-3. Free projects pause after 7 days without activity. `.github/workflows/keep-alive.yml`
-   pings the project daily; it can't wake one that is already paused (unpause it from the dashboard).
+2. In **SQL Editor**, run `supabase/schema.sql`, `supabase/drafts.sql` and `supabase/heartbeat.sql` (all safe to re-run).
+3. Free projects pause after 7 days without activity, and a daily read alone did not stop that.
+   `.github/workflows/keep-alive.yml` now reads and writes one heartbeat row every day. It can't wake a
+   project that is already paused (unpause it from the dashboard); the run fails and GitHub emails you.
 4. `.github/workflows/backup.yml` saves every game and payment as a JSON file each Sunday
    (Actions → Weekly backup → the run's **Artifacts**, kept 90 days). To restore one:
    `node scripts/restore-backup.mjs backup.json` previews it, add `--apply` to write. It never deletes anything.
